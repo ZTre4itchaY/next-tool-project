@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #020617;
+  --foreground: #e2e8f0;
 }
 
 @theme inline {
@@ -14,13 +14,162 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617;
+    --foreground: #e2e8f0;
   }
 }
 
 body {
-  background: var(--background);
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.2) 0%, transparent 28%),
+    radial-gradient(circle at 80% 10%, rgba(96, 165, 250, 0.18) 0%, transparent 25%),
+    radial-gradient(circle at 50% 85%, rgba(129, 140, 248, 0.2) 0%, transparent 32%),
+    var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+html {
+  position: relative;
+  overflow-x: hidden;
+}
+
+html::before,
+html::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html::before {
+  background-image:
+    radial-gradient(2px 2px at 18% 24%, rgba(255, 255, 255, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 42% 14%, rgba(186, 230, 253, 0.8), transparent),
+    radial-gradient(2px 2px at 72% 28%, rgba(224, 242, 254, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 84% 48%, rgba(255, 255, 255, 0.66), transparent),
+    radial-gradient(1.4px 1.4px at 58% 66%, rgba(199, 210, 254, 0.72), transparent),
+    radial-gradient(1.8px 1.8px at 30% 78%, rgba(186, 230, 253, 0.72), transparent),
+    radial-gradient(1.5px 1.5px at 76% 86%, rgba(255, 255, 255, 0.62), transparent);
+  opacity: 0.62;
+  animation: twinkleStars 4.8s ease-in-out infinite alternate;
+}
+
+html::after {
+  background-image:
+    radial-gradient(1.2px 1.2px at 16% 18%, rgba(125, 211, 252, 0.48), transparent),
+    radial-gradient(1.2px 1.2px at 48% 36%, rgba(165, 180, 252, 0.44), transparent),
+    radial-gradient(1.4px 1.4px at 68% 12%, rgba(186, 230, 253, 0.42), transparent),
+    radial-gradient(1.2px 1.2px at 88% 62%, rgba(191, 219, 254, 0.4), transparent),
+    radial-gradient(1.1px 1.1px at 32% 92%, rgba(165, 243, 252, 0.4), transparent);
+  opacity: 0.48;
+  animation: driftStars 18s linear infinite;
+}
+
+/* Low-frequency shooting stars for a sci-fi feel. */
+body > * {
+  position: relative;
+  z-index: 2;
+}
+
+body::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: #f8fafc;
+}
+
+.shooting-star {
+  position: fixed;
+  left: 110vw;
+  top: 20vh;
+  width: 220px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(191, 219, 254, 0.68),
+    rgba(34, 211, 238, 0.92) 45%,
+    rgba(34, 211, 238, 0),
+    rgba(34, 211, 238, 0)
+  );
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.75));
+  opacity: 0;
+  z-index: 0;
+}
+
+.shooting-star::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: rgba(224, 242, 254, 0.95);
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.95);
+}
+
+.shooting-star.star-a {
+  top: 6vh;
+  animation: meteorFly 30s linear infinite;
+}
+
+.shooting-star.star-b {
+  top: 24vh;
+  animation: meteorFly 36s linear infinite 10s;
+}
+
+.shooting-star.star-c {
+  top: 44vh;
+  animation: meteorFly 42s linear infinite 17s;
+}
+
+@keyframes twinkleStars {
+  0% {
+    opacity: 0.24;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate3d(0, -8px, 0) scale(1.045);
+    filter: brightness(1.25);
+  }
+  100% {
+    opacity: 0.38;
+    transform: translate3d(0, 5px, 0) scale(0.985);
+    filter: brightness(0.98);
+  }
+}
+
+@keyframes driftStars {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-36px, 20px, 0);
+  }
+  100% {
+    transform: translate3d(-72px, 40px, 0);
+  }
+}
+
+@keyframes meteorFly {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-30deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.78;
+  }
+  24% {
+    transform: translate3d(-150vw, 76vh, 0) rotate(-30deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-150vw, 76vh, 0) rotate(-30deg);
+    opacity: 0;
+  }
 }
